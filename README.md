@@ -2,7 +2,7 @@
 
 **The honest Windows toolbox** — clean, repair, and understand your PC, with an AI assistant that runs entirely on your machine. No telemetry. No scare tactics. No fake scan results.
 
-## Download
+## Download ##
 
 Get the latest release from the [Releases page](https://github.com/2becomeone/swept/releases).
 
