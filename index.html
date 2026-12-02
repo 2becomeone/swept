@@ -130,7 +130,7 @@
         <div class="hero-hash" aria-label="Installer SHA-256 verification">
           <span>Installer SHA-256</span>
           <a href="#smartscreen">Verify</a>
-          <code data-hash-value>Published with the v1.3.0 release</code>
+          <code data-hash-value>Published with the v1.4.0 release</code>
         </div>
       </div>
       <div class="hero-visual">
@@ -430,7 +430,7 @@
           <p class="lede">Because Swept is new and independently published, Microsoft SmartScreen may show a reputation warning until enough people have downloaded the installer. It is not a virus detection.</p>
           <p>Verify the installer before running it: compare the SHA-256 below with the file you downloaded, or scan the file with your preferred antivirus. Only continue through SmartScreen after the hash matches. Code signing is planned as soon as launch revenue allows — we would rather tell you the truth than hide it.</p>
           <div class="hash-box">
-            <span class="hash-label">Swept v1.3.0 installer SHA-256</span>
+            <span class="hash-label">Swept v1.4.0 installer SHA-256</span>
             <div class="hash-row">
               <code id="hash-value" data-hash-value>Publish the release hash here</code>
             </div>
@@ -487,7 +487,7 @@
   <section class="section section-tight">
     <div class="container">
       <div class="final-cta">
-        <p class="kicker">Swept v1.3.0</p>
+        <p class="kicker">Swept v1.4.0</p>
         <h2>Clean your PC like you own it.</h2>
         <p class="lede">Free, complete, private, and small enough to download in seconds. The AI never becomes a cloud service.</p>
         <div class="hero-actions">
@@ -514,7 +514,7 @@
 
 <script>
 const BUY_URL = ""; // <-- paste your Stripe Payment Link here
-const SHA256_INSTALLER = "6a4f75e5e4d004e1fe97be01d8b90f55435055731d65ad592d4ea7ed8a6de2e6"; // Swept-setup.exe
+const SHA256_INSTALLER = "997133c59fa1316576ae014de11ad7ea2e333963a5ff68b5b6d5e591668f116f"; // Swept-setup.exe
 (function(){
   const buy = document.getElementById("buy-btn");
   if (buy) {
@@ -531,7 +531,7 @@ const SHA256_INSTALLER = "6a4f75e5e4d004e1fe97be01d8b90f55435055731d65ad592d4ea7
     }
   }
   document.querySelectorAll("[data-hash-value]").forEach(function(hash){
-    hash.textContent = SHA256_INSTALLER || "Published with the v1.3.0 release";
+    hash.textContent = SHA256_INSTALLER || "Published with the v1.4.0 release";
   });
 })();
 </script>
