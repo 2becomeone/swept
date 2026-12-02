@@ -297,3 +297,11 @@ details p{margin:0;padding:0 1.2rem 1.15rem;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
 }
+
+/* Brand mark: the same animated butterfly as the app itself. */
+.brand-butterfly {
+  height: 38px;
+  width: auto;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
