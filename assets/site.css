@@ -305,3 +305,7 @@ details p{margin:0;padding:0 1.2rem 1.15rem;color:var(--muted)}
   mix-blend-mode: screen;
   pointer-events: none;
 }
+
+/* Demo video frame */
+.demo-frame { max-width: 960px; margin: 0 auto; }
+.demo-frame video { display: block; width: 100%; height: auto; border-radius: 14px; background: #000; }
