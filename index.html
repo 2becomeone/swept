@@ -126,7 +126,7 @@
           <a class="button button-primary" href="https://github.com/2becomeone/swept/releases/latest/download/Swept-setup.exe"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download free</a>
           <a class="button button-secondary" href="#features">See how it works <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
-        <p class="hero-note"><span>Free edition is the complete manual toolbox.</span> Windows 10/11 · ~5 MB installer · no account</p>
+        <p class="hero-note"><span>Free edition is the complete manual toolbox.</span> Windows 10/11 · ~7 MB installer · no account</p>
         <div class="hero-hash" aria-label="Installer SHA-256 verification">
           <span>Installer SHA-256</span>
           <a href="#smartscreen">Verify</a>
@@ -392,7 +392,7 @@
           <div class="price"><strong>$0</strong><span>forever</span></div>
           <p class="price-sub">The complete manual toolbox. Not a trial.</p>
           <ul class="check-list">
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>All thirteen tools, fully usable</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Every tool, fully usable</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Manual scanning, cleaning, repair, privacy and recovery</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Swift offline guidance, with optional local AI model</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>No ads, no account, no telemetry, no nag screen</li>
@@ -403,7 +403,7 @@
           <span class="badge">Founder price — locked forever</span>
           <h3>Swept Pro</h3>
           <div class="price"><strong>$19.99</strong><span>per year</span></div>
-          <p class="price-sub">Founder pricing, locked in for as long as you stay subscribed. Regular price $24.99/year after launch.</p>
+          <p class="price-sub">Founder pricing, locked in for as long as you stay subscribed. New subscribers pay $24.99/year once the founder window closes.</p>
           <ul class="check-list">
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>One-click tune-up — the full safe routine, automated</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Scheduled automatic cleaning — daily, weekly, or monthly</li>
@@ -430,11 +430,11 @@
           <p class="lede">Because Swept is new and independently published, Microsoft SmartScreen may show a reputation warning until enough people have downloaded the installer. It is not a virus detection.</p>
           <p>Verify the installer before running it: compare the SHA-256 below with the file you downloaded, or scan the file with your preferred antivirus. Only continue through SmartScreen after the hash matches. Code signing is planned as soon as launch revenue allows — we would rather tell you the truth than hide it.</p>
           <div class="hash-box">
-            <span class="hash-label">Swept v1.4.1 installer SHA-256</span>
+            <span class="hash-label">Swept <span data-release-tag>v1.4.1</span> installer SHA-256</span>
             <div class="hash-row">
               <code id="hash-value" data-hash-value>Publish the release hash here</code>
             </div>
-            <div class="command"><span>PowerShell check:</span><br><code>Get-FileHash .\Swept_x64-setup.exe -Algorithm SHA256</code></div>
+            <div class="command"><span>PowerShell check:</span><br><code>Get-FileHash .\Swept-setup.exe -Algorithm SHA256</code></div>
           </div>
         </div>
       </div>
@@ -487,7 +487,7 @@
   <section class="section section-tight">
     <div class="container">
       <div class="final-cta">
-        <p class="kicker">Swept v1.4.1</p>
+        <p class="kicker">Swept <span data-release-tag>v1.4.1</span></p>
         <h2>Clean your PC like you own it.</h2>
         <p class="lede">Free, complete, private, and small enough to download in seconds. The AI never becomes a cloud service.</p>
         <div class="hero-actions">
@@ -523,7 +523,7 @@ const SHA256_INSTALLER = "6ef80cd6385ec0397b084ed56b17830fad81937a04ea1b4b4d8055
       buy.target = "_blank";
       buy.rel = "noopener";
     } else {
-      buy.textContent = "Checkout opens at launch";
+      buy.textContent = "Pro checkout opens soon";
       buy.setAttribute("aria-disabled", "true");
       buy.classList.add("button-disabled");
       buy.classList.remove("button-primary");
