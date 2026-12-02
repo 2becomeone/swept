@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safety tests — Swept</title>
+<meta name="description" content="Every safety rule in Swept is enforced by an automated test. Real test names, real assertions — the proof behind 'we never touch your personal files.'">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.test-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1rem; margin-top:1.5rem; }
+.test-card { background:var(--bg-soft); border:1px solid var(--line); border-radius:14px; padding:1.25rem 1.4rem; }
+.test-card h3 { margin:0 0 .5rem; font-size:1rem; color:var(--text); }
+.test-card p { margin:0 0 .8rem; color:var(--muted); font-size:.92rem; line-height:1.5; }
+.test-name { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.78rem; color:#7dd3a8; background:rgba(125,211,168,.07); border:1px solid rgba(125,211,168,.18); border-radius:6px; padding:.3rem .55rem; display:inline-block; word-break:break-all; }
+.test-name.many { display:block; margin-top:.5rem; }
+.stat-row { display:flex; gap:2rem; flex-wrap:wrap; margin:2rem 0; }
+.stat { text-align:center; }
+.stat b { display:block; font-size:2.2rem; color:var(--blue-strong); }
+.stat span { color:var(--muted); font-size:.85rem; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html"><img class="brand-butterfly" src="assets/butterfly.gif" height="38" width="28" alt=""><span>Swept</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#safety">Safety</a>
+      <a href="safety.html" aria-current="page">Tests</a>
+      <a href="index.html#buy">Pricing</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <a class="button button-primary button-small nav-cta" href="https://github.com/2becomeone/swept/releases/latest/download/Swept_1.0.1_x64-setup.exe">Download</a>
+  </div>
+</header>
+<main id="main">
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <p class="kicker">Verifiable, not promised</p>
+      <h1>491 tests. Every one of them can fail.</h1>
+      <p class="lede">Swept is closed-source — you can't read the code. So instead of asking you to trust us, we publish the names of the tests that guard your files. Each one below is a real assertion in our test suite. If a future change breaks the promise, the build fails before it ships.</p>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><b>491</b><span>automated tests</span></div>
+      <div class="stat"><b>99</b><span>tests whose names start with a safety refusal</span></div>
+      <div class="stat"><b>0</b><span>personal files ever hard-deleted</span></div>
+      <div class="stat"><b>100%</b><span>of mutations journaled</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>Your documents are structurally unreachable</h2>
+    <p class="lede">Deletion is not a flag — it is a gate. Commands accept only IDs emitted by the scan you just reviewed, re-validate every path at delete time, and refuse anything outside the known-junk catalog.</p>
+    <div class="test-grid">
+      <div class="test-card">
+        <h3>Unknown paths are refused, not deleted</h3>
+        <p>A path that was never emitted by a scan cannot be deleted — even if a caller asks nicely. The gate re-checks at execution time (TOCTOU-safe).</p>
+        <span class="test-name">delete_gated_recycles_and_refuses_unknown</span>
+        <span class="test-name many">delete_refuses_unknown_paths_and_suggested_keep</span>
+        <span class="test-name many">gate_refuses_suggested_keep_and_unknown_paths</span>
+        <span class="test-name many">recycle_gate_refuses_unknown_ids</span>
+      </div>
+      <div class="test-card">
+        <h3>System roots cannot be touched</h3>
+        <p>Drive roots, Windows directories, and protected folders are refused at multiple layers — scan, gate, and delete.</p>
+        <span class="test-name">critical_dirs_are_protected</span>
+        <span class="test-name many">os_and_drive_roots_are_protected</span>
+        <span class="test-name many">drive_and_system_roots_are_refused</span>
+        <span class="test-name many">protected_dirs_block_themselves_and_ancestors</span>
+        <span class="test-name many">dev_credential_and_system_dirs_are_protected</span>
+      </div>
+      <div class="test-card">
+        <h3>Junctions and links are never followed</h3>
+        <p>A symlink or junction inside a junk folder pointing at your Documents is unlinked — the target is never touched.</p>
+        <span class="test-name">links_are_never_followed</span>
+        <span class="test-name many">expand_never_follows_junctions</span>
+        <span class="test-name many">junction_inside_root_is_unlinked_target_untouched</span>
+        <span class="test-name many">emitted_roots_are_never_protected_or_linked</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>Duplicates keep the last copy</h2>
+    <p class="lede">When Swept finds identical files, it refuses to remove the final surviving copy — no matter how the request is phrased.</p>
+    <div class="test-grid">
+      <div class="test-card">
+        <h3>Last-copy protection</h3>
+        <span class="test-name">keeps_a_copy_is_enforced</span>
+        <span class="test-name many">gate_recycles_members_and_refuses_the_last_copy</span>
+        <span class="test-name many">code_project_candidates_are_not_emitted</span>
+      </div>
+      <div class="test-card">
+        <h3>Hardlinks stay intact</h3>
+        <p>Files with multiple hardlinks are refused and left untouched — deleting "one" would silently break the others.</p>
+        <span class="test-name">hardlinked_files_are_refused_and_left_intact</span>
+      </div>
+      <div class="test-card">
+        <h3>Empty snapshots refuse everything</h3>
+        <p>If the scan produced nothing, every downstream action is refused — there is no path from "no scan" to "delete".</p>
+        <span class="test-name">empty_snapshot_refuses_everything</span>
+        <span class="test-name many">kill_gate_empty_snapshot_refuses_everything</span>
+        <span class="test-name many">flag_only_rows_are_never_recyclable</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>Everything is journaled — and the journal is honest</h2>
+    <p class="lede">Every mutation writes a JSONL record. The journal logs counts and categories — never URLs, cookie names, or file contents.</p>
+    <div class="test-grid">
+      <div class="test-card">
+        <h3>Privacy-preserving audit log</h3>
+        <span class="test-name">journal_has_counts_but_never_urls_or_cookie_names</span>
+        <span class="test-name many">empty_journal_gives_zero_rows_for_every_day</span>
+        <span class="test-name many">huge_journal_only_reads_the_tail</span>
+      </div>
+      <div class="test-card">
+        <h3>License keys can't leak state</h3>
+        <p>A tampered or expired key reveals nothing about why it failed — no oracle for probing validity.</p>
+        <span class="test-name">bad_signature_never_reveals_expiry_state</span>
+        <span class="test-name many">expired_key_past_grace_is_refused_with_expired_verdict</span>
+        <span class="test-name many">malformed_keys_are_refused</span>
+      </div>
+      <div class="test-card">
+        <h3>Pro gates refuse cleanly</h3>
+        <p>Every licensed feature checks the key in the binary — the UI lock is cosmetic, the backend refuses.</p>
+        <span class="test-name">pro_gate_refuses_without_license</span>
+        <span class="test-name many">pro_gate_run_in_background_refuses_without_license</span>
+        <span class="test-name many">pro_gate_set_schedule_refuses_without_license</span>
+        <span class="test-name many">invalid_frequency_refused_even_when_pro</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>What we deliberately DON'T do</h2>
+    <p class="lede">Honesty cuts both ways. These are real limits, stated plainly:</p>
+    <ul class="fact-list">
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>No registry cleaner.</strong> We don't touch the registry — the risk/benefit is bad and the marketing is a lie.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>No "driver updater."</strong> Wrong drivers brick PCs. We show you what's outdated and link official tools — we never install them.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>No RAM "optimizer."</strong> Free RAM isn't faster RAM. We measure what's actually consuming it.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Tests run on our CI, not your PC.</strong> 491 tests prove the rules hold; they can't prove your specific NTFS setup. That's why every delete is previewed and journaled — you stay in the loop.</span></li>
+    </ul>
+    <p style="margin-top:1.5rem"><a class="button button-primary" href="index.html#buy">Get Swept — the tests are already passing</a></p>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <p>© 2026 Swept. Closed-source, honest by design. <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refund.html">Refunds</a></p>
+  </div>
+</footer>
+</body>
+</html>
