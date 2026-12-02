@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swept — the honest Windows toolbox</title>
+<meta name="description" content="A fast native Windows cleaner with an optional AI assistant that runs entirely on your PC. No telemetry, no scare tactics, recycle-safe deletion, and 420+ safety tests.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Swept — the honest Windows toolbox">
+<meta property="og:description" content="The Windows cleaner with an offline AI assistant. Nothing is uploaded, nothing is invented, and the full manual toolbox is free.">
+<meta property="og:image" content="assets/ai-assistant.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Swept — the honest Windows toolbox">
+<meta name="twitter:description" content="A native Windows toolbox with local AI, honest cleaning, and zero telemetry.">
+<meta name="twitter:image" content="assets/ai-assistant.png">
+<meta name="theme-color" content="#080d12">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 5.8v5.4c0 4.5 2.8 7.7 7 9.8 4.2-2.1 7-5.3 7-9.8V5.8L12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.4-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-offline" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 11.6-2A4.5 4.5 0 0 1 17 17H8a5 5 0 0 1-2-9.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="m4 4 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-recycle" viewBox="0 0 24 24"><path d="M8 5h8m-7 0 .8-2h4.4l.8 2m-9 0v15h12V5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 9v7m4-7v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-test" viewBox="0 0 24 24"><path d="M9 3h6M10 3v5.5L4.8 17a3 3 0 0 0 2.7 4h9a3 3 0 0 0 2.7-4L14 8.5V3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 14h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3v.2A3.5 3.5 0 0 0 4 10.5c0 1 .4 1.8 1 2.4A3.5 3.5 0 0 0 6.5 19H9a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm6 0a3 3 0 0 1 3 3v.2a3.5 3.5 0 0 1 2 3.3c0 1-.4 1.8-1 2.4a3.5 3.5 0 0 1-1.5 6.1H15a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v3h14v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13m0 0-5-5m5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 4 2.8 20h18.4L12 4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9v5m0 3v.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-journal" viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-snapshot" viewBox="0 0 24 24"><path d="M4 7h4l2-2h4l2 2h4v13H4V7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-tools" viewBox="0 0 24 24"><path d="m14.5 6.5 3-3a4.2 4.2 0 0 0-5.8 5.8l-7 7a2.1 2.1 0 0 0 3 3l7-7a4.2 4.2 0 0 0 5.8-5.8l-3 3-3-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="#top" aria-label="Swept home">
+      <img src="assets/logo.svg" width="34" height="34" alt="">
+      <span>Swept</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#features">Features</a>
+      <a href="#safety">Safety</a>
+      <a href="#compare">Compare</a>
+      <a href="#buy">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a class="button button-primary button-small nav-cta" href="https://github.com/2becomeone/swept/releases/latest/download/Swept_1.0.0_x64-setup.exe">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-offline"/></svg> Offline AI · zero telemetry</p>
+        <h1>The Windows cleaner with an&nbsp;AI that <span>never uploads anything.</span></h1>
+        <p class="hero-copy">Swept is a fast, native toolbox for Windows: honest cleaning, deep disk analysis, repair tools, privacy controls — and Swift, an assistant whose optional local model runs <strong>entirely on your PC</strong>.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://github.com/2becomeone/swept/releases/latest/download/Swept_1.0.0_x64-setup.exe"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download free</a>
+          <a class="button button-secondary" href="#features">See how it works <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <p class="hero-note"><span>Free edition is the complete manual toolbox.</span> Windows 10/11 · ~5 MB installer · no account</p>
+        <div class="hero-hash" aria-label="Installer SHA-256 verification">
+          <span>Installer SHA-256</span>
+          <a href="#smartscreen">Verify</a>
+          <code data-hash-value>Published with the v1.0.0 release</code>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <figure class="shot-frame">
+          <img src="assets/ai-assistant.png" width="1258" height="762" alt="Swept's AI Assistant offering an optional local AI brain download that runs fully offline" fetchpriority="high">
+          <figcaption class="shot-caption"><b>Swift, the built-in assistant</b><span>local model optional · questions stay on your PC</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust-strip" aria-label="Trust facts">
+    <div class="container trust-grid">
+      <div class="trust-item"><svg aria-hidden="true"><use href="#i-offline"/></svg>No telemetry. Ever.</div>
+      <div class="trust-item"><svg aria-hidden="true"><use href="#i-shield"/></svg>No scare tactics</div>
+      <div class="trust-item"><svg aria-hidden="true"><use href="#i-brain"/></svg>AI runs offline</div>
+      <div class="trust-item"><svg aria-hidden="true"><use href="#i-test"/></svg>420+ safety tests</div>
+      <div class="trust-item"><svg aria-hidden="true"><use href="#i-recycle"/></svg>Recycle-safe deletes</div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="container feature-grid">
+      <div class="feature-copy">
+        <p class="kicker">Private AI assistance</p>
+        <h2>Helpful answers without a cloud in the middle.</h2>
+        <p class="lede">Describe what is wrong in ordinary words. Swift points you to the exact Swept tool, explains the safest order of steps, and never clicks or changes anything for you.</p>
+        <ul class="fact-list">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Optional local intelligence.</strong> Download Microsoft's MIT-licensed Phi-4-mini model once — about 2.5 GB — and inference happens on your PC.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Nothing leaves the machine.</strong> Your question is not uploaded, your files are not uploaded, and the assistant does not phone home.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Useful even without the model.</strong> The instant offline guide recognizes common symptoms and routes you to real tools.</span></li>
+        </ul>
+      </div>
+      <div class="feature-media">
+        <figure class="shot-frame">
+          <img src="assets/ai-brain-ready.png" width="1258" height="762" alt="Swept AI Assistant with the local brain installed and verified, ready to run offline" loading="lazy">
+          <figcaption class="shot-caption"><b>Local brain ready</b><span>installed once · answers stay on this PC</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container feature-grid reverse">
+      <div class="feature-copy">
+        <p class="kicker">Honest cleaning</p>
+        <h2>Measured bytes. Known rules. No theater.</h2>
+        <p class="lede">Swept scans an 86-rule catalog of caches, temporary files, update leftovers, shader caches, browser junk, and crash data. After cleaning, it measures the disk again — the number you see is what was actually freed.</p>
+        <ul class="fact-list">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Personal files stay recoverable.</strong> They go to the Recycle Bin only; Swept does not hard-delete them.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Deletion is gated by the scan you just reviewed.</strong> Commands cannot accept arbitrary paths typed elsewhere.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Duplicates protect the last copy.</strong> Exact duplicates and perceptually similar photos are matched locally.</span></li>
+        </ul>
+      </div>
+      <div class="feature-media">
+        <figure class="shot-frame">
+          <img src="assets/cleaner.png" width="1256" height="761" alt="Swept cleaner showing 6.49 GB of junk found across safe categories" loading="lazy">
+          <figcaption class="shot-caption"><b>Cleaner</b><span>true freed bytes, not estimates</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container feature-grid">
+      <div class="feature-copy">
+        <p class="kicker">Health intelligence</p>
+        <h2>Understand the machine before you change it.</h2>
+        <p class="lede">Health brings Windows status, drive space, hardware sensors, memory pressure, diagnostics, and repair guidance into one readable picture. Keep a timeline of what changed, then export a report you can save or share.</p>
+        <ul class="fact-list">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>No invented scores.</strong> If a sensor cannot answer, Swept says “unknown” instead of frightening you with a number.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Documented repair operations only.</strong> Windows repair tools are explained, cancellable, and never dressed up as registry magic.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Exportable reports.</strong> Save a local report for yourself, a technician, or a future comparison.</span></li>
+        </ul>
+      </div>
+      <div class="feature-media">
+        <figure class="shot-frame">
+          <img src="assets/health-report.png" width="1256" height="761" alt="Swept health page with drive, battery, memory, GPU and exportable report status" loading="lazy">
+          <figcaption class="shot-caption"><b>Health</b><span>timeline + exportable reports</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container feature-grid reverse">
+      <div class="feature-copy">
+        <p class="kicker">One native toolbox</p>
+        <h2>Thirteen focused tools. One 5 MB app.</h2>
+        <p class="lede">No bundle of unrelated utilities, no “driver updater” roulette, no fake registry panic. Just the maintenance jobs Windows users actually need — including cookie and history cleaning with a keep-list — built with the same safety rules throughout.</p>
+        <div class="card-row">
+          <div class="mini-card"><b>Clean &amp; reclaim</b><span>Cleaner, MFT-speed Disk Analyzer, Duplicates with perceptual photo detection</span></div>
+          <div class="mini-card"><b>Control &amp; privacy</b><span>Programs, Startup, Registry ghosts, Tweaks, Privacy with a keep-list</span></div>
+          <div class="mini-card"><b>Diagnose &amp; recover</b><span>Health, Repair, Recovery, Gaming, Processes</span></div>
+        </div>
+      </div>
+      <div class="feature-media">
+        <figure class="shot-frame">
+          <img src="assets/toolbox.png" width="1256" height="761" alt="Swept toolbox showing programs, processes, startup, registry, recovery, tweaks, privacy and gaming tools" loading="lazy">
+          <figcaption class="shot-caption"><b>Toolbox</b><span>native Rust + Tauri · Windows only</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="safety">
+    <div class="container">
+      <div class="section-heading center">
+        <p class="kicker">Safety engineering</p>
+        <h2>Built to be checked, not merely trusted.</h2>
+        <p class="lede">The cleaner category earned its bad reputation. Swept's answer is not louder promises — it is constraints, receipts, and tests.</p>
+      </div>
+      <div class="safety-panel">
+        <div class="safety-grid">
+          <div class="safety-card">
+            <svg aria-hidden="true"><use href="#i-recycle"/></svg>
+            <h3>Recycle Bin only</h3>
+            <p>Personal files are never hard-deleted. Duplicate cleaning keeps at least one copy, always.</p>
+          </div>
+          <div class="safety-card">
+            <svg aria-hidden="true"><use href="#i-snapshot"/></svg>
+            <h3>Snapshot-gated actions</h3>
+            <p>Mutating commands accept items from the scan you reviewed — not free-form paths from the interface.</p>
+          </div>
+          <div class="safety-card">
+            <svg aria-hidden="true"><use href="#i-journal"/></svg>
+            <h3>Everything journaled</h3>
+            <p>Every change is written to a local audit journal you can open, inspect, and keep.</p>
+          </div>
+          <div class="safety-card">
+            <svg aria-hidden="true"><use href="#i-test"/></svg>
+            <h3>420+ automated tests</h3>
+            <p>The safety invariants are executable tests, not copy written after the fact.</p>
+          </div>
+          <div class="safety-card">
+            <svg aria-hidden="true"><use href="#i-offline"/></svg>
+            <h3>No telemetry</h3>
+            <p>No analytics, no account, no usage beacons, no file contents leaving your PC.</p>
+          </div>
+          <div class="safety-card">
+            <svg aria-hidden="true"><use href="#i-shield"/></svg>
+            <h3>Honest degradation</h3>
+            <p>When Windows or hardware cannot answer, Swept says “unknown”. It does not invent danger.</p>
+          </div>
+        </div>
+        <p class="safety-quote"><strong>The rule underneath everything:</strong> if Swept cannot prove an action is safe, it does not take the action.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="compare">
+    <div class="container">
+      <div class="section-heading">
+        <p class="kicker">Honest comparison</p>
+        <h2>Where Swept fits.</h2>
+        <p class="lede">BleachBit is free and telemetry-free. Windows already includes basic cleanup. CCleaner is polished and popular. Swept's edge is the combination: modern breadth, safety engineering, and a genuinely local assistant.</p>
+      </div>
+      <div class="table-wrap" tabindex="0" aria-label="Product comparison table, horizontally scrollable on small screens">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Product</th>
+              <th scope="col">Price</th>
+              <th scope="col">Telemetry-free</th>
+              <th scope="col">Local AI</th>
+              <th scope="col">Safety verification</th>
+              <th scope="col">Modern UI</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Swept</td>
+              <td>Free · Pro $19.99/year</td>
+              <td><span class="yes">Yes</span><br>No telemetry at all</td>
+              <td><span class="yes">Yes</span><br>Optional Phi-4-mini, on-device</td>
+              <td>420+ automated tests, recycle-only personal files, local journal</td>
+              <td><span class="yes">Yes</span></td>
+            </tr>
+            <tr>
+              <td>CCleaner</td>
+              <td>Free · paid Pro subscription</td>
+              <td><span class="no">No</span><br>Not zero-telemetry by design</td>
+              <td><span class="no">No</span></td>
+              <td>No comparable public safety-test commitment</td>
+              <td><span class="yes">Yes</span></td>
+            </tr>
+            <tr>
+              <td>BleachBit</td>
+              <td>Free · open source</td>
+              <td><span class="yes">Yes</span></td>
+              <td><span class="no">No</span></td>
+              <td>Open-source and publicly inspectable; no comparable published safety-test count</td>
+              <td><span class="partial">Functional</span><br>Utilitarian</td>
+            </tr>
+            <tr>
+              <td>Windows built-in tools</td>
+              <td>Included with Windows</td>
+              <td><span class="partial">OS-level</span><br>Windows telemetry settings apply</td>
+              <td><span class="no">No</span></td>
+              <td>Microsoft-maintained, but narrow cleaning scope</td>
+              <td><span class="yes">Yes</span><br>Scattered across settings</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Vendor features and policies can change. This table is intentionally conservative: Swept does not need to exaggerate the competition to be worth trying.</p>
+    </div>
+  </section>
+
+  <section class="section" id="buy">
+    <div class="container">
+      <div class="section-heading center">
+        <p class="kicker">Pricing without ransom</p>
+        <h2>The free edition is the product.</h2>
+        <p class="lede">Every manual tool is free and complete. Pro is for people who want Swept to remember the boring parts for them.</p>
+      </div>
+      <div class="pricing-grid">
+        <article class="price-card">
+          <h3>Swept Free</h3>
+          <div class="price"><strong>$0</strong><span>forever</span></div>
+          <p class="price-sub">The complete manual toolbox. Not a trial.</p>
+          <ul class="check-list">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>All thirteen tools, fully usable</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Manual scanning, cleaning, repair, privacy and recovery</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Swift offline guidance, with optional local AI model</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>No ads, no account, no telemetry, no nag screen</li>
+          </ul>
+          <a class="button button-secondary" href="https://github.com/2becomeone/swept/releases/latest/download/Swept_1.0.0_x64-setup.exe"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download free</a>
+        </article>
+        <article class="price-card pro">
+          <span class="badge">Founder price — locked forever</span>
+          <h3>Swept Pro</h3>
+          <div class="price"><strong>$19.99</strong><span>per year</span></div>
+          <p class="price-sub">Founder pricing, locked in for as long as you stay subscribed. Regular price $24.99/year after launch.</p>
+          <ul class="check-list">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>One-click tune-up — the full safe routine, automated</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Scheduled automatic cleaning — daily, weekly, or monthly</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Background operation with tray integration</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>A visible journal of everything automation did</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Support independent development</li>
+          </ul>
+          <a class="button button-primary" href="#buy" id="buy-btn">Buy Swept Pro</a>
+        </article>
+      </div>
+      <p class="pricing-note">The WinRAR model, stated plainly: if free Swept is enough, keep it with our blessing. If automation saves you time, Pro is $19.99/year — cancel anytime, with a 14-day no-questions refund.</p>
+    </div>
+  </section>
+
+  <section class="section section-tight" id="smartscreen">
+    <div class="container">
+      <div class="smartscreen">
+        <div>
+          <svg class="warning-icon" aria-hidden="true"><use href="#i-warning"/></svg>
+          <p class="kicker">Before you download</p>
+          <h2>Why Windows may warn you.</h2>
+        </div>
+        <div>
+          <p class="lede">Because Swept is new and independently published, Microsoft SmartScreen may show a reputation warning until enough people have downloaded the installer. It is not a virus detection.</p>
+          <p>Verify the installer before running it: compare the SHA-256 below with the file you downloaded, or scan the file with your preferred antivirus. Only continue through SmartScreen after the hash matches. Code signing is planned as soon as launch revenue allows — we would rather tell you the truth than hide it.</p>
+          <div class="hash-box">
+            <span class="hash-label">Swept v1.0.0 installer SHA-256</span>
+            <div class="hash-row">
+              <code id="hash-value" data-hash-value>Publish the release hash here</code>
+            </div>
+            <div class="command"><span>PowerShell check:</span><br><code>Get-FileHash .\Swept_x64-setup.exe -Algorithm SHA256</code></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-heading center">
+        <p class="kicker">Questions</p>
+        <h2>Asked plainly. Answered plainly.</h2>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>Is Swept safe for my files?</summary>
+          <p>Swept is designed so personal files only go to the Recycle Bin, never straight into the void. Duplicate cleaning keeps at least one copy, destructive commands are tied to the scan you reviewed, every mutation is journaled locally, and 420+ automated tests enforce those rules. You should still review what you select — no software removes that responsibility.</p>
+        </details>
+        <details>
+          <summary>What does the AI assistant actually do?</summary>
+          <p>Swift helps you describe a problem in ordinary language, routes you to the right Swept tool, and explains the safest order of steps. It does not click for you, delete for you, or pretend to know what it cannot verify. With the optional model installed, it can answer more open-ended maintenance questions locally.</p>
+        </details>
+        <details>
+          <summary>Is the AI really offline?</summary>
+          <p>Yes. After the optional one-time model download, Phi-4-mini runs on your PC. Questions and answers are not sent to a server. Swept's rule-based guide is offline even without the model download.</p>
+        </details>
+        <details>
+          <summary>Does Swept work without the AI download?</summary>
+          <p>Yes. Every tool works without it, and the built-in offline guide still recognizes common symptoms. The roughly 2.5 GB model download only adds more flexible local language understanding. It works best with 8+ GB of RAM free, and replies can take a few seconds on CPU.</p>
+        </details>
+        <details>
+          <summary>Why is Swept closed-source?</summary>
+          <p>Swept is a proprietary product with a genuinely complete free tier and a paid automation tier. That model funds continued development. We try to make the important behavior verifiable anyway: no telemetry, local journals, visible rules, measured results, and conservative actions.</p>
+        </details>
+        <details>
+          <summary>What is the refund policy?</summary>
+          <p>Fourteen days, no questions asked. Email <a href="mailto:support@swept.app">support@swept.app</a> from the purchase address and we will refund the subscription. Details are on the <a href="refund.html">refund page</a>.</p>
+        </details>
+        <details>
+          <summary>Which Windows versions are supported?</summary>
+          <p>Swept is for 64-bit Windows 10 and Windows 11. It is a native Rust + Tauri application; there is no macOS or Linux version.</p>
+        </details>
+        <details>
+          <summary>What happens if I cancel Pro?</summary>
+          <p>Automation stops when the paid period ends. The free toolbox keeps working, your local journal remains yours, and nothing is removed as punishment for cancelling.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="container">
+      <div class="final-cta">
+        <p class="kicker">Swept v1.0.0</p>
+        <h2>Clean your PC like you own it.</h2>
+        <p class="lede">Free, complete, private, and small enough to download in seconds. The AI never becomes a cloud service.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://github.com/2becomeone/swept/releases/latest/download/Swept_1.0.0_x64-setup.exe"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download free for Windows</a>
+          <a class="button button-secondary" href="#smartscreen">Read the SmartScreen note</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>© 2026 Swept. All rights reserved.</div>
+    <nav class="footer-links" aria-label="Legal and support">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="refund.html">Refunds</a>
+      <a href="mailto:support@swept.app">support@swept.app</a>
+      <a href="https://github.com/2becomeone/swept/releases">Releases</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+const BUY_URL = ""; // <-- paste your Stripe Payment Link here
+const SHA256_INSTALLER = "82a7026b7ff0724fb9ccf435f1932036d1878edb9481c1aaf339303f0f9fedd0"; // Swept_1.0.0_x64-setup.exe
+(function(){
+  const buy = document.getElementById("buy-btn");
+  if (buy) {
+    if (BUY_URL) {
+      buy.href = BUY_URL;
+      buy.target = "_blank";
+      buy.rel = "noopener";
+    } else {
+      buy.textContent = "Checkout opens at launch";
+      buy.setAttribute("aria-disabled", "true");
+      buy.classList.add("button-disabled");
+      buy.classList.remove("button-primary");
+      buy.addEventListener("click", function(event){ event.preventDefault(); });
+    }
+  }
+  document.querySelectorAll("[data-hash-value]").forEach(function(hash){
+    hash.textContent = SHA256_INSTALLER || "Published with the v1.0.0 release";
+  });
+})();
+</script>
+</body>
+</html>
