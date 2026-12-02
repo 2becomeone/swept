@@ -16,6 +16,45 @@
 <meta name="theme-color" content="#080d12">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
+<style>
+  .showcase-wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .showcase-wrap::before {
+    content: "";
+    position: absolute;
+    inset: 6% -2% -4%;
+    border-radius: 28px;
+    background: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.18), rgba(120, 168, 200, 0.06) 55%, transparent 75%);
+    filter: blur(32px);
+    z-index: -1;
+    pointer-events: none;
+  }
+  .showcase-frame {
+    overflow: hidden;
+    border-radius: 16px;
+    border: 1px solid rgba(56, 189, 248, 0.32);
+    background: #070c12;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5), 0 0 36px rgba(56, 189, 248, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+  .showcase-frame video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background: #060a0f;
+    border-radius: 15px;
+  }
+  .showcase-caption {
+    margin: 0.9rem 0 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.88rem;
+    letter-spacing: 0.01em;
+  }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -93,16 +132,18 @@
     <div class="container">
       <div class="section-heading center">
         <p class="kicker">See it work</p>
-        <h2>Sixty seconds of Swept, unedited.</h2>
-        <p class="lede">A real scan and clean on a real machine — no mockups, no staged numbers.</p>
+        <h2>68 seconds of Swept, unedited.</h2>
+        <p class="lede">A real walkthrough of the native Windows app — no mockups, no staged numbers.</p>
       </div>
-      <figure class="shot-frame demo-frame">
-        <video controls preload="metadata" poster="assets/cleaner.png" width="1280" height="720">
-          <source src="assets/swept-starter.mp4" type="video/mp4">
-          <track kind="captions" src="assets/swept-starter.srt" srclang="en" label="English" default>
-          Your browser does not support video. <a href="https://github.com/2becomeone/swept/releases">Download Swept instead</a>.
-        </video>
-        <figcaption class="shot-caption"><b>Live demo</b><span>real machine, real scan, real freed bytes</span></figcaption>
+      <figure class="showcase-wrap">
+        <div class="showcase-frame">
+          <video controls preload="metadata" playsinline poster="swept-starter-poster.jpg" width="1920" height="1080">
+            <source src="swept-starter.mp4" type="video/mp4">
+            <track kind="captions" src="swept-starter.vtt" srclang="en" label="English" default>
+            Your browser does not support video. <a href="https://github.com/2becomeone/swept/releases">Download Swept instead</a>.
+          </video>
+        </div>
+        <figcaption class="showcase-caption">68-second walkthrough — real Swept UI, zero telemetry, Recycle Bin only</figcaption>
       </figure>
     </div>
   </section>
