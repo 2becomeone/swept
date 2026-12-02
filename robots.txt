@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://2becomeone.github.io/swept/sitemap.xml
