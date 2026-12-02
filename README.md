@@ -1,20 +1,25 @@
-# Swept - THIS IS A SOLO DEVELOPER APPLICATION. LOOKING IF ANY QUALIFYING PEOPLE WOULD WANT TO HELP ME WORK ON THIS PROJECT
+# Swept — Solo Developer Application (Looking for Contributors)
 
-**The honest Windows toolbox** — clean, repair, and understand your PC, with an AI assistant that runs entirely on your machine. No telemetry. No scare tactics. No fake scan results.
+> **Built by a solo developer — looking for qualifying contributors who want to help build Swept!**
+> Swept is currently in **early public testing** (updated daily until full release) — some features may not work as intended on every PC. Early testers get **1 year free of Swept Pro + Swift AI** when Swept fully releases.
+> Want to contribute, join the project, or report a bug? Contact **sweptsupport@gmail.com**.
 
-## Download ##
+**The honest Windows toolbox & offline AI PC-Fixer IDE** — clean, monitor, diagnose, and repair your PC locally with zero telemetry, no scare tactics, and explicit permission before any change runs.
 
-Get the latest release from the [Releases page](https://github.com/2becomeone/swept/releases).
+## Download
+
+Get the latest release from the [Releases page](https://github.com/2becomeone/swept/releases):
 
 - **Swept-setup.exe** — installer (recommended)
 - **Swept-portable.exe** — no install needed
 
 Verify your download against `SHA256SUMS.txt` attached to the release.
 
-## What makes it different
+## What makes Swept different
 
-- **Offline AI assistant** — an optional local model (Phi-4-mini, MIT-licensed) runs 100% on your PC. Nothing you ask is ever uploaded.
-- **Safety engineering, not promises** — 420+ automated tests enforce the rules: personal files only ever go to the Recycle Bin, every mutation is journaled, destructive commands are snapshot-gated.
-- **Honest everything** — real freed-bytes measurement, no invented driver counts, no registry magic, no dark patterns.
+- **Offline AI PC-Fixer IDE (not just a read-only chatbot)** — Run a one-click **Deep PC Error Scan** (Win32 Safe Mode detection, broken Device Manager drivers with Code 10/28/31/39/43/52 & INF names, 72h Event Viewer crashes, BSOD minidumps, `setupapi.dev.log`, `CBS.log`, stopped services) and fix real issues using **PowerShell, Python, Windows CLI (`pnputil`, `sfc`, `dism`, `bcdedit`, `sc`, `netsh`), and log readers**. Every step pauses on a **Permission Card** explaining *why* Swift needs permission and showing the exact command before you click Allow. Optional local models (Phi-4-mini MIT, Qwen3-4B-Instruct Apache-2.0, or Qwen2.5-Coder-14B Apache-2.0 — auto-matched to your RAM) run 100% offline on `127.0.0.1`.
+- **Live 1s Task-Manager Telemetry + Network Visibility** — Real-time 1-second CPU, GPU, RAM, disk I/O, and network sparklines, a 60-second **What Just Spiked?** micro-stutter culprit recorder, live 2s Processes, and a traffic-free **Who Is Phoning Home?** Socket-to-PID TCP/UDP network inspector.
+- **127 Reversible Windows Tweaks & 30+ Native Tools** — 86-rule honest Cleaner, MFT-speed Disk Analyzer, Duplicates & Similar Photos, 127 snapshotted Tweaks across 9 categories (with Dry-Run & drift detection), Safe AppX Debloat, Optional Services, Hosts Blocker, Locked-File Unlocker, Explorer Context-Menu Manager, DNS Benchmark & Ping/Jitter Test, and more.
+- **Safety engineering, not promises** — **560 Rust tests** (526 passing unit tests including 140 explicit safety-guard assertions + 34 live-machine probes): Recycle-Bin-only personal file deletion, snapshot-gated cleaning, backup-first registry & tweak rollback, hard Rust blocklist refusing disk wipes / OS deletion / remote pipe-to-shell / credential vaults, and a local audit journal for every mutation and AI command.
 
-Swept is closed-source commercial software. The free tier is genuinely complete; Pro ($19.99/year Founder price) adds automation.
+Swept is closed-source commercial software. The free edition is the complete manual toolbox; Pro ($19.99/year Founder price) adds scheduled automation and background tray cleaning. Website: [https://2becomeone.github.io/swept/](https://2becomeone.github.io/swept/).

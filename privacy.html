@@ -19,7 +19,7 @@
       <a href="index.html#features">Features</a>
       <a href="index.html#buy">Pricing</a>
       <a href="index.html#faq">FAQ</a>
-      <a class="button button-primary button-small nav-cta" href="https://github.com/2becomeone/swept/releases/latest/download/Swept_1.0.0_x64-setup.exe">Download</a>
+      <a class="button button-primary button-small nav-cta" href="https://github.com/2becomeone/swept/releases/latest/download/Swept-setup.exe">Download</a>
     </nav>
   </div>
 </header>
@@ -30,23 +30,25 @@
       <p class="kicker">Privacy</p>
       <h1>The shortest honest policy we could write.</h1>
       <p class="lede">Swept is built around a simple rule: your PC is yours. The app does not collect your data.</p>
-      <p class="updated">Effective date: December 1, 2026 · Version 1.0</p>
+      <p class="updated">Effective date: December 2, 2026 · Version 1.1</p>
     </div>
 
     <article class="legal-card">
       <h2>What the Swept app collects</h2>
-      <p><strong>Nothing.</strong> The Swept application has no telemetry, no analytics, no crash-reporting service, no advertising identifiers, and no accounts. It does not upload your files, file names, browsing history, cookies, questions to Swift, scan results, or hardware information.</p>
+      <p><strong>Nothing.</strong> The Swept application has no telemetry, no analytics, no crash-reporting service, no advertising identifiers, and no accounts. It does not upload your files, file names, browsing history, cookies, questions to Swift, diagnostic reports, terminal outputs, scan results, or hardware information.</p>
 
       <h2>Network connections</h2>
-      <p>The app is offline by design. The only network connections it can make are optional and user-initiated:</p>
+      <p>Swept makes <strong>zero background or unsolicited network connections</strong>. The only network connections the app can initiate are optional and explicitly triggered by you:</p>
       <ul>
-        <li><strong>Update check:</strong> if you explicitly ask Swept to check for an update, it contacts the GitHub API to read release information.</li>
-        <li><strong>Local AI model download:</strong> if you explicitly choose to install the optional AI model, Swept downloads the model and supporting files once from Hugging Face and GitHub. After that download, the model runs locally on your PC.</li>
+        <li><strong>Update check:</strong> if you click Check for Updates, Swept contacts the GitHub API to read release metadata.</li>
+        <li><strong>Local AI model download:</strong> if you explicitly choose to install the optional local AI brain, Swept downloads the matched open-source model and <code>llama.cpp</code> runtime once from Hugging Face and GitHub. After download, inference runs locally on <code>127.0.0.1</code> only.</li>
+        <li><strong>Optional DNS Benchmark &amp; Ping/Jitter Test:</strong> if you click Benchmark DNS or Test Ping &amp; Jitter, Swept sends lightweight TCP connect timing probes strictly to allowlisted public resolvers (Cloudflare <code>1.1.1.1</code>, Google <code>8.8.8.8</code>, Quad9 <code>9.9.9.9</code>, or OpenDNS <code>208.67.222.222</code>). By contrast, Network Status and the Live “Who Is Phoning Home?” Socket Inspector read Windows' local tables and send zero traffic.</li>
+        <li><strong>Windows maintenance tools &amp; user-approved AI IDE commands:</strong> built-in Windows tools you explicitly invoke (such as <code>winget</code> app updates or <code>DISM /RestoreHealth</code>) or a PowerShell/Python command you explicitly approve on a Permission Card may contact Windows Update or endpoints specified in that command. Remote download-and-execute pipes are hard-blocked.</li>
       </ul>
-      <p>Those services may see the ordinary network information required to answer the request, such as your IP address, because that is how the internet works. Swept does not add identifiers or usage data to those requests.</p>
+      <p>External services you choose to contact may see ordinary network metadata required to answer your request (such as your IP address), because that is how the internet works. Swept never attaches tracking IDs or usage data to any request.</p>
 
-      <h2>The local AI assistant</h2>
-      <p>Swift's optional Phi-4-mini model runs on your computer. Your prompts and its answers are processed locally. They are not sent to us or to a cloud AI provider.</p>
+      <h2>The offline AI PC-Fixer IDE</h2>
+      <p>Swift's optional local models (Microsoft Phi-4-mini, Qwen3-4B-Instruct, or Qwen2.5-Coder-14B, auto-matched to your PC's RAM) run entirely on your computer. Your prompts, Deep PC Forensic reports, log previews, terminal outputs, and Swift's answers are processed locally and are never sent to us or to a cloud AI provider. Swept also hard-blocks access to credential vaults (such as Windows SAM/SECURITY hives, browser Login Data, SSH private keys, and <code>.env</code> secret files).</p>
 
       <h2>Your license key</h2>
       <p>If you buy Swept Pro, your license key is stored locally on your PC so the app can validate it offline. Swept does not require an account and does not maintain a cloud profile of your machine.</p>
@@ -61,10 +63,10 @@
       <p>Because the app does not send us your usage data, there is nothing for us to retain or delete. Purchase records are kept only as long as needed for license support, refunds, fraud prevention, and legal accounting requirements.</p>
 
       <h2>Your choices</h2>
-      <p>You can use the free edition without ever contacting us. You can decline the AI model download. You can decline update checks. You can uninstall Swept and delete its local data from your PC at any time.</p>
+      <p>You can use the free edition completely offline without ever contacting us. You can decline the AI model download, decline update checks, decline network benchmarks, and deny any AI IDE Permission Card. You can uninstall Swept and delete its local journal and data from your PC at any time.</p>
 
       <h2>Contact</h2>
-      <p>Privacy questions can be sent to <a href="mailto:support@swept.app">support@swept.app</a>.</p>
+      <p>Privacy questions can be sent to <a href="mailto:sweptsupport@gmail.com">sweptsupport@gmail.com</a>.</p>
 
       <h2>Changes</h2>
       <p>If this policy changes, the updated version will be posted here with a new effective date. A change that weakens the app's no-telemetry rule would be a betrayal of the product, not a business model we intend to pursue.</p>
@@ -79,7 +81,8 @@
       <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms</a>
       <a href="refund.html">Refunds</a>
-      <a href="mailto:support@swept.app">support@swept.app</a>
+      <a href="safety.html">Tests</a>
+      <a href="mailto:sweptsupport@gmail.com">sweptsupport@gmail.com</a>
       <a href="https://github.com/2becomeone/swept/releases">Releases</a>
     </nav>
   </div>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Safety tests — Swept</title>
-<meta name="description" content="Every safety rule in Swept is enforced by an automated test. Real test names, real assertions — the proof behind 'we never touch your personal files.'">
+<meta name="description" content="Every safety rule in Swept is enforced by an automated test. Real test names, real assertions — covering recycle-only cleaning, reversible tweaks, and permission-gated AI IDE execution.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="assets/icon.png" type="image/png">
 <link rel="stylesheet" href="assets/site.css">
@@ -23,8 +23,11 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
 <header class="site-header">
-  <div class="container nav-wrap">
+  <div class="container nav">
     <a class="brand" href="index.html"><img class="brand-butterfly" src="assets/butterfly.gif" height="38" width="28" alt=""><span>Swept</span></a>
     <nav class="nav-links" aria-label="Primary">
       <a href="index.html#features">Features</a>
@@ -32,8 +35,8 @@
       <a href="safety.html" aria-current="page">Tests</a>
       <a href="index.html#buy">Pricing</a>
       <a href="index.html#faq">FAQ</a>
+      <a class="button button-primary button-small nav-cta" href="https://github.com/2becomeone/swept/releases/latest/download/Swept-setup.exe">Download</a>
     </nav>
-    <a class="button button-primary button-small nav-cta" href="https://github.com/2becomeone/swept/releases/latest/download/Swept-setup.exe">Download</a>
   </div>
 </header>
 <main id="main">
@@ -41,22 +44,52 @@
   <div class="container">
     <div class="section-heading">
       <p class="kicker">Verifiable, not promised</p>
-      <h1>515 tests. Every one of them can fail.</h1>
-      <p class="lede">Swept is closed-source — you can't read the code. So instead of asking you to trust us, we publish the names of the tests that guard your files. Each one below is a real assertion in our test suite. If a future change breaks the promise, the build fails before it ships.</p>
+      <h1>526 unit tests + 34 live probes. Every one of them can fail.</h1>
+      <p class="lede">Swept is closed-source — you can't read the code. So instead of asking you to trust us, we publish the real test names that guard your files, registry, and AI PC-Fixer IDE execution. If a future change breaks a guardrail, the build fails before it ships.</p>
     </div>
     <div class="stat-row">
-      <div class="stat"><b>515</b><span>automated tests</span></div>
-      <div class="stat"><b>99</b><span>tests whose names start with a safety refusal</span></div>
+      <div class="stat"><b>560</b><span>total Rust tests (526 unit + 34 live probes)</span></div>
+      <div class="stat"><b>140</b><span>explicit safety-guard &amp; refusal tests</span></div>
       <div class="stat"><b>0</b><span>personal files ever hard-deleted</span></div>
-      <div class="stat"><b>100%</b><span>of mutations journaled</span></div>
+      <div class="stat"><b>100%</b><span>of mutations &amp; AI commands journaled</span></div>
     </div>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <h2>Your documents are structurally unreachable</h2>
-    <p class="lede">Deletion is not a flag — it is a gate. Commands accept only IDs emitted by the scan you just reviewed, re-validate every path at delete time, and refuse anything outside the known-junk catalog.</p>
+    <h2>AI PC-Fixer IDE: permission-gated, never blind</h2>
+    <p class="lede">Swift is not read-only — it can run PowerShell, Python, Windows CLI repair tools, and log readers when you click Allow. That power only ships because Rust enforces independent safety checks underneath the UI.</p>
+    <div class="test-grid">
+      <div class="test-card">
+        <h3>Catastrophic commands are hard-blocked in Rust</h3>
+        <p>Disk formatting, <code>diskpart</code>, mass OS/root deletion (in any flag order), destructive boot deletion, remote pipe-to-shell RCE (<code>iwr | iex</code>), and credential/SAM theft are refused outright — even if requested.</p>
+        <span class="test-name">catastrophic_commands_are_hard_blocked</span>
+        <span class="test-name many">swift_read_text_preview_allows_text_and_refuses_secrets_and_binaries</span>
+        <span class="test-name many">parse_action_proposals_drops_shell_unsafe_and_malformed</span>
+      </div>
+      <div class="test-card">
+        <h3>Risk &amp; admin badges are computed by Rust, not the LLM</h3>
+        <p>Even if an AI model labels a mutating command as read-only, Rust independently classifies <code>read_only</code>, <code>modify_system</code>, <code>high_impact</code>, admin elevation, and Restore Point recommendations before you click Allow.</p>
+        <span class="test-name">legitimate_safe_mode_and_driver_fixes_are_classified_honestly</span>
+        <span class="test-name many">execute_readonly_powershell_and_file_read_live</span>
+        <span class="test-name many">cap_text_preserves_head_and_tail_on_large_output</span>
+      </div>
+      <div class="test-card">
+        <h3>127 Windows tweaks validated &amp; reversible</h3>
+        <p>Every tweak rule is schema-validated, checked against banned critical registry paths, and verified to have a working revert state before the app can compile.</p>
+        <span class="test-name">catalog_validates_clean</span>
+        <span class="test-name many">every_rule_is_revertable_and_wellformed</span>
+        <span class="test-name many">no_rule_touches_banned_keys</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>Your documents are structurally unreachable by the Cleaner</h2>
+    <p class="lede">Deletion is not a flag — it is a gate. Cleaner commands accept only IDs emitted by the scan you just reviewed, re-validate every path at delete time, and refuse anything outside the known-junk catalog.</p>
     <div class="test-grid">
       <div class="test-card">
         <h3>Unknown paths are refused, not deleted</h3>
@@ -117,7 +150,7 @@
 <section class="section">
   <div class="container">
     <h2>Everything is journaled — and the journal is honest</h2>
-    <p class="lede">Every mutation writes a JSONL record. The journal logs counts and categories — never URLs, cookie names, or file contents.</p>
+    <p class="lede">Every mutation writes a local JSONL record. Privacy cleans log counts and categories — never URLs, cookie names, or file contents.</p>
     <div class="test-grid">
       <div class="test-card">
         <h3>Privacy-preserving audit log</h3>
@@ -146,21 +179,29 @@
 
 <section class="section">
   <div class="container">
-    <h2>What we deliberately DON'T do</h2>
-    <p class="lede">Honesty cuts both ways. These are real limits, stated plainly:</p>
+    <h2>Honest boundaries &amp; what we DON'T do</h2>
+    <p class="lede">Honesty cuts both ways. These are real limits and real disclosures, stated plainly:</p>
     <ul class="fact-list">
-      <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>No registry cleaner.</strong> We don't touch the registry — the risk/benefit is bad and the marketing is a lie.</span></li>
-      <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>No "driver updater."</strong> Wrong drivers brick PCs. We show you what's outdated and link official tools — we never install them.</span></li>
-      <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>No RAM "optimizer."</strong> Free RAM isn't faster RAM. We measure what's actually consuming it.</span></li>
-      <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Tests run on our CI, not your PC.</strong> 515 tests prove the rules hold; they can't prove your specific NTFS setup. That's why every delete is previewed and journaled — you stay in the loop.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>No scare-tactic registry "boosters."</strong> Swept does include a conservative Registry orphan scanner (backed up before removal) and 127 reversible Windows Tweaks (each snapshotted for rollback) — we never invent fake "847 critical registry errors" or claim cleaning keys doubles your FPS.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>No blind "driver updater."</strong> Wrong driver bundles brick PCs. Swept detects broken drivers, reads their Windows error codes and INF packages, links official vendor tools, and lets you approve explicit repair commands — it never auto-flashes mystery drivers behind your back.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>No fake RAM "optimizer."</strong> Free RAM isn't faster RAM. Swept measures live memory pressure, pagefile health, and per-process usage honestly.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>AI commands still need your eyes.</strong> Swept's Rust blocklist stops catastrophic commands, but approved PowerShell or Python commands still make real changes on your PC. Always read the Permission Card, command preview, and "why" explanation — and use the one-click Restore Point button before high-impact fixes.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Tests run on our CI, not your exact PC.</strong> 560 Rust tests prove the guardrails hold; they can't predict every custom Windows setup or third-party driver. That's why every action is previewed, reversible where possible, and journaled locally.</span></li>
     </ul>
     <p style="margin-top:1.5rem"><a class="button button-primary" href="index.html#buy">Get Swept — the tests are already passing</a></p>
   </div>
 </section>
 </main>
 <footer class="site-footer">
-  <div class="container">
-    <p>© 2026 Swept. Closed-source, honest by design. <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refund.html">Refunds</a></p>
+  <div class="container footer-grid">
+    <div>© 2026 Swept. Closed-source, honest by design.</div>
+    <nav class="footer-links" aria-label="Legal and support">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="refund.html">Refunds</a>
+      <a href="mailto:sweptsupport@gmail.com">sweptsupport@gmail.com</a>
+      <a href="https://github.com/2becomeone/swept/releases">Releases</a>
+    </nav>
   </div>
 </footer>
 </body>
