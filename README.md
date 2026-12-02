@@ -1,4 +1,4 @@
-# Swept
+# Swept - THIS IS A SOLO DEVELOPER APPLICATION. LOOKING IF ANY QUALIFYING PEOPLE WOULD WANT TO HELP ME WORK ON THIS PROJECT
 
 **The honest Windows toolbox** — clean, repair, and understand your PC, with an AI assistant that runs entirely on your machine. No telemetry. No scare tactics. No fake scan results.
 
