@@ -58,6 +58,25 @@
     font-size: 0.88rem;
     letter-spacing: 0.01em;
   }
+  .vertical-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: center;
+  }
+  .vertical-grid .showcase-frame { max-width: 300px; margin-inline: auto; width: 100%; }
+  .vertical-grid .showcase-frame video { aspect-ratio: 9 / 16; }
+  .vertical-copy h2 { margin-top: 0.4rem; }
+  .vertical-copy .lede { margin-bottom: 1.2rem; }
+  .vertical-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .vertical-tags span {
+    font-size: 0.78rem; color: var(--muted);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 999px; padding: 0.28rem 0.75rem;
+  }
+  @media (max-width: 760px) {
+    .vertical-grid { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
@@ -91,7 +110,7 @@
       <a href="#compare">Compare</a>
       <a href="#buy">Pricing</a>
       <a href="#faq">FAQ</a>
-      <a class="button button-primary button-small nav-cta" href="https://github.com/2becomeone/swept/releases/latest/download/Swept_1.0.1_x64-setup.exe">Download</a>
+      <a class="button button-primary button-small nav-cta" href="https://github.com/2becomeone/swept/releases/latest/download/Swept-setup.exe">Download</a>
     </nav>
   </div>
 </header>
@@ -104,7 +123,7 @@
         <h1>The Windows cleaner with an&nbsp;AI that <span>never uploads anything.</span></h1>
         <p class="hero-copy">Swept is a fast, native toolbox for Windows: honest cleaning, deep disk analysis, repair tools, privacy controls — and Swift, an assistant whose optional local model runs <strong>entirely on your PC</strong>.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="https://github.com/2becomeone/swept/releases/latest/download/Swept_1.0.1_x64-setup.exe"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download free</a>
+          <a class="button button-primary" href="https://github.com/2becomeone/swept/releases/latest/download/Swept-setup.exe"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download free</a>
           <a class="button button-secondary" href="#features">See how it works <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <p class="hero-note"><span>Free edition is the complete manual toolbox.</span> Windows 10/11 · ~5 MB installer · no account</p>
@@ -150,6 +169,25 @@
         </div>
         <figcaption class="showcase-caption">68-second walkthrough — real Swept UI, zero telemetry, Recycle Bin only</figcaption>
       </figure>
+
+      <div class="vertical-grid" style="margin-top: 3.5rem;">
+        <figure class="showcase-wrap" style="margin:0;">
+          <div class="showcase-frame">
+            <video controls preload="metadata" playsinline width="1080" height="1920">
+              <source src="swept-short-vertical.mp4" type="video/mp4">
+              <track kind="captions" src="swept-short-vertical.vtt" srclang="en" label="English" default>
+              Your browser does not support video.
+            </video>
+          </div>
+          <figcaption class="showcase-caption">30-second vertical cut</figcaption>
+        </figure>
+        <div class="vertical-copy">
+          <p class="kicker">Same honesty, vertical format</p>
+          <h2>The 30-second pitch.</h2>
+          <p class="lede">Word-highlighted captions, real UI captures, zero staged numbers — cut for TikTok, YouTube Shorts, Instagram Reels, and X. The full file is hosted here if you want the raw cut for your own posts.</p>
+          <div class="vertical-tags"><span>TikTok</span><span>YouTube Shorts</span><span>Instagram Reels</span><span>X</span></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -359,7 +397,7 @@
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Swift offline guidance, with optional local AI model</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>No ads, no account, no telemetry, no nag screen</li>
           </ul>
-          <a class="button button-secondary" href="https://github.com/2becomeone/swept/releases/latest/download/Swept_1.0.1_x64-setup.exe"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download free</a>
+          <a class="button button-secondary" href="https://github.com/2becomeone/swept/releases/latest/download/Swept-setup.exe"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download free</a>
         </article>
         <article class="price-card pro">
           <span class="badge">Founder price — locked forever</span>
@@ -453,7 +491,7 @@
         <h2>Clean your PC like you own it.</h2>
         <p class="lede">Free, complete, private, and small enough to download in seconds. The AI never becomes a cloud service.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="https://github.com/2becomeone/swept/releases/latest/download/Swept_1.0.1_x64-setup.exe"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download free for Windows</a>
+          <a class="button button-primary" href="https://github.com/2becomeone/swept/releases/latest/download/Swept-setup.exe"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download free for Windows</a>
           <a class="button button-secondary" href="#smartscreen">Read the SmartScreen note</a>
         </div>
       </div>
@@ -476,7 +514,7 @@
 
 <script>
 const BUY_URL = ""; // <-- paste your Stripe Payment Link here
-const SHA256_INSTALLER = "a145f6809b2b7731157a0fdcc764cb1e90609a493f7c0c74240cd1e6f944430b"; // Swept_1.0.1_x64-setup.exe
+const SHA256_INSTALLER = "a145f6809b2b7731157a0fdcc764cb1e90609a493f7c0c74240cd1e6f944430b"; // Swept-setup.exe
 (function(){
   const buy = document.getElementById("buy-btn");
   if (buy) {
