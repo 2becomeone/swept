@@ -3,6 +3,8 @@
 > **Built by a solo developer — looking for qualifying contributors who want to help build Swept!**
 > Swept is currently in **early public testing** (updated daily until full release) — some features may not work as intended on every PC. Early testers get **1 year free of Swept Pro + Swift AI** when Swept fully releases.
 > Want to contribute, join the project, or report a bug? Contact **sweptsupport@gmail.com**.
+>
+> **Project started: November 30, 2026** — built solo, in public. Live counters (downloads, stars, page views) are on the [homepage](https://2becomeone.github.io/swept/).
 
 **The honest Windows toolbox & offline AI PC-Fixer IDE** — clean, monitor, diagnose, and repair your PC locally with zero telemetry, no scare tactics, and explicit permission before any change runs.
 
