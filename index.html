@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Swept — the honest Windows toolbox &amp; offline AI PC-Fixer IDE</title>
-<meta name="description" content="A fast native Windows toolbox with an offline AI PC-Fixer IDE (permission-gated PowerShell, Python &amp; Deep PC Forensics), 1s Task-Manager telemetry, 127 reversible tweaks, and 525+ automated safety tests. Zero telemetry.">
+<meta name="description" content="A fast native Windows toolbox with an offline AI PC-Fixer IDE (permission-gated PowerShell, Python &amp; Deep PC Forensics), 1s Task-Manager telemetry, 127 reversible tweaks, and 540+ automated safety tests. Zero telemetry.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://2becomeone.github.io/swept/">
+<meta property="og:url" content="https://swept-clc.pages.dev/">
 <meta property="og:site_name" content="Swept">
 <meta property="og:image:width" content="1256">
 <meta property="og:image:height" content="761">
 <meta property="og:title" content="Swept — the honest Windows toolbox &amp; offline AI PC-Fixer IDE">
 <meta property="og:description" content="Diagnose and fix Windows locally with permission-gated PowerShell/Python AI tools, live 1s telemetry, 127 reversible tweaks, and zero telemetry.">
-<meta property="og:image" content="https://2becomeone.github.io/swept/assets/ai-assistant.png">
+<meta property="og:image" content="https://swept-clc.pages.dev/assets/ai-assistant.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Swept — the honest Windows toolbox &amp; offline AI PC-Fixer IDE">
 <meta name="twitter:description" content="Native Windows toolbox with an offline AI PC-Fixer IDE, live telemetry, honest cleaning, and zero telemetry.">
-<meta name="twitter:image" content="https://2becomeone.github.io/swept/assets/ai-assistant.png">
+<meta name="twitter:image" content="https://swept-clc.pages.dev/assets/ai-assistant.png">
 <meta name="theme-color" content="#080d12">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="assets/icon.png" type="image/png">
@@ -136,7 +136,7 @@
         <div class="hero-hash" aria-label="Installer SHA-256 verification">
           <span>Installer SHA-256</span>
           <a href="#smartscreen">Verify</a>
-          <code data-hash-value>Published with the v1.4.1 release</code>
+          <code data-hash-value>Published with the v1.5.0 release</code>
         </div>
       </div>
       <div class="hero-visual">
@@ -153,7 +153,7 @@
       <div class="trust-item"><svg aria-hidden="true"><use href="#i-offline"/></svg>No telemetry. Ever.</div>
       <div class="trust-item"><svg aria-hidden="true"><use href="#i-shield"/></svg>Explicit permission + "why"</div>
       <div class="trust-item"><svg aria-hidden="true"><use href="#i-brain"/></svg>AI runs 100% offline</div>
-      <div class="trust-item"><svg aria-hidden="true"><use href="#i-test"/></svg>525+ automated tests</div>
+      <div class="trust-item"><svg aria-hidden="true"><use href="#i-test"/></svg>540+ automated tests</div>
       <div class="trust-item"><svg aria-hidden="true"><use href="#i-recycle"/></svg>Recycle-safe deletes</div>
     </div>
   </section>
@@ -351,7 +351,7 @@
               <td>Free · Pro $19.99/year</td>
               <td><span class="yes">Yes</span><br>Zero telemetry or analytics</td>
               <td><span class="yes">Yes</span><br>Auto-matched local LLM + permission-gated PowerShell/Python IDE</td>
-              <td>525+ automated tests (140 safety-guard assertions), recycle-only personal files, local journal</td>
+              <td>540+ automated tests (145 safety-guard assertions), recycle-only personal files, local journal</td>
               <td><span class="yes">Yes</span></td>
             </tr>
             <tr>
@@ -436,9 +436,9 @@
           <p class="lede">Because Swept is new and independently published by a solo developer, Microsoft SmartScreen may show a reputation warning until enough people have downloaded the installer. It is not a virus detection.</p>
           <p>Verify the installer before running it: compare the SHA-256 below with the file you downloaded, or scan the file with your preferred antivirus. Only continue through SmartScreen after the hash matches. Code signing is planned as soon as launch revenue allows — we would rather tell you the truth than hide it.</p>
           <div class="hash-box">
-            <span class="hash-label">Swept <span data-release-tag>v1.4.1</span> installer SHA-256</span>
+            <span class="hash-label">Swept <span data-release-tag>v1.5.0</span> installer SHA-256</span>
             <div class="hash-row">
-              <code id="hash-value" data-hash-value>Publish the release hash here</code>
+              <code id="hash-value" data-hash-value>6ef80cd6385ec0397b084ed56b17830fad81937a04ea1b4b4d8055ad281e18ea</code>
             </div>
             <div class="command"><span>PowerShell check:</span><br><code>Get-FileHash .\Swept-setup.exe -Algorithm SHA256</code></div>
           </div>
@@ -456,7 +456,7 @@
       <div class="faq-list">
         <details open>
           <summary>Is Swept safe for my files?</summary>
-          <p>Personal files cleaned by Swept only go to the Recycle Bin, never straight into the void. Duplicate cleaning keeps at least one copy, cleaner actions are tied to the scan snapshot you reviewed, registry and tweak changes create backups/snapshots for rollback, and every mutation — including approved AI IDE commands — is journaled locally. 525+ automated tests (140 explicit safety-guard assertions) enforce those rules. You should still review every Permission Card and selection before approving.</p>
+          <p>Personal files cleaned by Swept only go to the Recycle Bin, never straight into the void. Duplicate cleaning keeps at least one copy, cleaner actions are tied to the scan snapshot you reviewed, registry and tweak changes create backups/snapshots for rollback, and every mutation — including approved AI IDE commands — is journaled locally. 540+ automated tests (145 explicit safety-guard assertions) enforce those rules. You should still review every Permission Card and selection before approving.</p>
         </details>
         <details>
           <summary>What does the AI PC-Fixer IDE actually do — and can it run commands?</summary>
@@ -476,7 +476,7 @@
         </details>
         <details>
           <summary>Why is Swept closed-source?</summary>
-          <p>Swept is a proprietary product built by a solo developer with a genuinely complete free tier and a paid automation tier. That model funds daily development. We make the safety guarantees verifiable anyway: zero telemetry, exact command previews before execution, local audit journals, reversible snapshots, and 525+ published automated tests on the <a href="safety.html">Tests page</a>.</p>
+          <p>Swept is a proprietary product built by a solo developer with a genuinely complete free tier and a paid automation tier. That model funds daily development. We make the safety guarantees verifiable anyway: zero telemetry, exact command previews before execution, local audit journals, reversible snapshots, and 540+ published automated tests on the <a href="safety.html">Tests page</a>.</p>
         </details>
         <details>
           <summary>What is the refund policy?</summary>
@@ -497,7 +497,7 @@
   <section class="section section-tight">
     <div class="container">
       <div class="final-cta">
-        <p class="kicker">Swept <span data-release-tag>v1.4.1</span></p>
+        <p class="kicker">Swept <span data-release-tag>v1.5.0</span></p>
         <h2>Clean and fix your PC like you own it.</h2>
         <p class="lede">Free, complete, private, and small enough to download in seconds. The AI stays on your PC and asks permission before every step.</p>
         <div class="hero-actions">
@@ -524,8 +524,8 @@
 </footer>
 
 <script>
-const BUY_URL = ""; // <-- paste your Stripe Payment Link here
-const SHA256_INSTALLER = "6ef80cd6385ec0397b084ed56b17830fad81937a04ea1b4b4d8055ad281e18ea"; // Swept-setup.exe
+const BUY_URL = "https://buy.stripe.com/4gM28laJ00TIaSx4s03cc00"; // <-- paste your payment link here (Paddle pay.paddle.io or Stripe buy.stripe.com)
+const SHA256_INSTALLER = "f1a293b2e90d151bcc282c3aed0abfd27a48a972487faadd93c635c3793dbaa5"; // Swept-setup.exe
 (function(){
   const buy = document.getElementById("buy-btn");
   if (buy) {
@@ -542,7 +542,7 @@ const SHA256_INSTALLER = "6ef80cd6385ec0397b084ed56b17830fad81937a04ea1b4b4d8055
     }
   }
   document.querySelectorAll("[data-hash-value]").forEach(function(hash){
-    hash.textContent = SHA256_INSTALLER || "Published with the v1.4.1 release";
+    hash.textContent = SHA256_INSTALLER || "Published with the v1.5.0 release";
   });
 })();
 </script>
