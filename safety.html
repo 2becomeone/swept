@@ -44,12 +44,12 @@
   <div class="container">
     <div class="section-heading">
       <p class="kicker">Verifiable, not promised</p>
-      <h1>526 unit tests + 34 live probes. Every one of them can fail.</h1>
+      <h1>540 unit tests + 39 live probes. Every one of them can fail.</h1>
       <p class="lede">Swept is closed-source — you can't read the code. So instead of asking you to trust us, we publish the real test names that guard your files, registry, and AI PC-Fixer IDE execution. If a future change breaks a guardrail, the build fails before it ships.</p>
     </div>
     <div class="stat-row">
-      <div class="stat"><b>560</b><span>total Rust tests (526 unit + 34 live probes)</span></div>
-      <div class="stat"><b>140</b><span>explicit safety-guard &amp; refusal tests</span></div>
+      <div class="stat"><b>579</b><span>total Rust tests (540 unit + 39 live probes)</span></div>
+      <div class="stat"><b>145+</b><span>explicit safety-guard &amp; refusal tests</span></div>
       <div class="stat"><b>0</b><span>personal files ever hard-deleted</span></div>
       <div class="stat"><b>100%</b><span>of mutations &amp; AI commands journaled</span></div>
     </div>
@@ -67,6 +67,7 @@
         <span class="test-name">catastrophic_commands_are_hard_blocked</span>
         <span class="test-name many">swift_read_text_preview_allows_text_and_refuses_secrets_and_binaries</span>
         <span class="test-name many">parse_action_proposals_drops_shell_unsafe_and_malformed</span>
+        <span class="test-name many">settings_uri_allowlist_refuses_arbitrary_targets</span>
       </div>
       <div class="test-card">
         <h3>Risk &amp; admin badges are computed by Rust, not the LLM</h3>
@@ -98,6 +99,8 @@
         <span class="test-name many">delete_refuses_unknown_paths_and_suggested_keep</span>
         <span class="test-name many">gate_refuses_suggested_keep_and_unknown_paths</span>
         <span class="test-name many">recycle_gate_refuses_unknown_ids</span>
+        <span class="test-name many">project_marker_verification_prevents_false_positives</span>
+        <span class="test-name many">snapshot_gate_allows_projects_and_dev_trees_while_refusing_unscanned_and_system</span>
       </div>
       <div class="test-card">
         <h3>System roots cannot be touched</h3>
@@ -186,7 +189,7 @@
       <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>No blind "driver updater."</strong> Wrong driver bundles brick PCs. Swept detects broken drivers, reads their Windows error codes and INF packages, links official vendor tools, and lets you approve explicit repair commands — it never auto-flashes mystery drivers behind your back.</span></li>
       <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>No fake RAM "optimizer."</strong> Free RAM isn't faster RAM. Swept measures live memory pressure, pagefile health, and per-process usage honestly.</span></li>
       <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>AI commands still need your eyes.</strong> Swept's Rust blocklist stops catastrophic commands, but approved PowerShell or Python commands still make real changes on your PC. Always read the Permission Card, command preview, and "why" explanation — and use the one-click Restore Point button before high-impact fixes.</span></li>
-      <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Tests run on our CI, not your exact PC.</strong> 560 Rust tests prove the guardrails hold; they can't predict every custom Windows setup or third-party driver. That's why every action is previewed, reversible where possible, and journaled locally.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Tests run on our CI, not your exact PC.</strong> 579 Rust tests prove the guardrails hold; they can't predict every custom Windows setup or third-party driver. That's why every action is previewed, reversible where possible, and journaled locally.</span></li>
     </ul>
     <p style="margin-top:1.5rem"><a class="button button-primary" href="index.html#buy">Get Swept — the tests are already passing</a></p>
   </div>
